@@ -17,6 +17,7 @@ Current packages:
 * `linux-virt`, a kernel for virtual machine guests on `aarch64` and `x86_64`
 * `sbx`, Docker Sandboxes CLI for `aarch64` and `x86_64`
 * `orcaslicer`, G-code generator for `aarch64` and `x86_64`
+* `teams-for-linux`, an unofficial Microsoft Teams client for `aarch64` and `x86_64`
 * `hex`, local voice dictation for `aarch64` and `x86_64`
 
 [![Void Linux](https://img.shields.io/badge/Void_Linux-packages-478061?logo=linux)](https://voidlinux.org/)
@@ -59,6 +60,7 @@ On first use, verify and accept the repository signing key fingerprint.
 | `linux-virt-headers` | `aarch64`, `x86_64` | Matching kernel headers                      |
 | `sbx`                | `aarch64`, `x86_64` | Docker Sandboxes CLI                        |
 | `orcaslicer`         | `aarch64`, `x86_64` | G-code generator for 3D printers             |
+| `teams-for-linux`    | `aarch64`, `x86_64` | Unofficial Microsoft Teams desktop client    |
 | `hex`                | `aarch64`, `x86_64` | Local voice dictation                       |
 
 ### FluffyChat
@@ -68,6 +70,13 @@ Install with `sudo xbps-install fluffychat`. The package uses the official
 Newer Linux bundles require a newer glibc than Void currently ships.
 For local database encryption, run a Secret Service provider such as
 `gnome-keyring` in your desktop session.
+
+### Teams for Linux
+
+Install with `sudo xbps-install teams-for-linux`. This package uses the glibc
+builds from the [unofficial Teams for Linux project](https://github.com/IsmaelMartinez/teams-for-linux/releases).
+It uses Chromium's sandbox with unprivileged user namespaces. If your
+organization requires Microsoft's supported client, use [Teams on the web](https://teams.microsoft.com/).
 
 ### Hex
 

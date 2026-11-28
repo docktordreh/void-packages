@@ -1,0 +1,52 @@
+# Template file for 'teams-for-linux'
+pkgname=teams-for-linux
+version=2.32.1
+revision=1
+archs="aarch64 x86_64"
+depends="ca-certificates desktop-file-utils hicolor-icon-theme libglvnd
+ libnotify libpulseaudio libsecret libXScrnSaver libXtst xdg-utils"
+short_desc="Unofficial Microsoft Teams desktop client"
+maintainer="Valentin Lechner <valentin_lechner@tutanota.de>"
+license="GPL-3.0-or-later"
+homepage="https://teamsforlinux.de/"
+changelog="https://github.com/IsmaelMartinez/teams-for-linux/releases"
+nostrip=yes
+noshlibprovides=yes
+
+case "$XBPS_TARGET_MACHINE" in
+	aarch64)
+		_debarch=arm64
+		checksum=ce6238951f383d0fc71795a704c6e8c7f29a06e4af5809391064efd72cb5f8cb
+		;;
+	x86_64)
+		_debarch=amd64
+		checksum=93b2cc3aae4fc8f5ecc521a4cd6c59409a8aff17ae7ab0d9289c9a6fb08a9aaf
+		;;
+esac
+
+_repo=IsmaelMartinez/teams-for-linux
+distfiles="https://github.com/${_repo}/releases/download/v${version}/${pkgname}_${version}_${_debarch}.deb"
+
+do_install() {
+	local desktop="usr/share/applications/${pkgname}.desktop"
+	local resources="${DESTDIR}/opt/${pkgname}/resources"
+
+	vcopy opt /
+	# Keep glibc addons for the target architecture only. CBOR falls back to JS
+	# when a native build is unavailable.
+	find "$resources" -type f -name '*.musl.node' -delete
+	if [ "$XBPS_TARGET_MACHINE" = aarch64 ]; then
+		find "$resources" -type f -path '*/cbor-extract-linux-x64/*.node' -delete
+	fi
+
+	# Use Chromium's unprivileged user namespace sandbox, not a setuid helper.
+	chmod 0755 "${DESTDIR}/opt/${pkgname}/chrome-sandbox"
+	vmkdir usr/bin
+	ln -s "../../opt/${pkgname}/${pkgname}" "${DESTDIR}/usr/bin/${pkgname}"
+
+	vsed -i "$desktop" \
+		-e 's|^Exec=/opt/teams-for-linux/teams-for-linux |Exec=teams-for-linux |' \
+		-e 's/^Categories=.*/Categories=Network;Chat;/'
+	vinstall "$desktop" 644 usr/share/applications
+	vcopy usr/share/icons usr/share
+}
