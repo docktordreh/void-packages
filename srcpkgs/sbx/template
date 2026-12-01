@@ -1,6 +1,6 @@
 # Template file for 'sbx'
 pkgname=sbx
-version=0.54.1
+version=0.55.0
 revision=1
 archs="x86_64 aarch64"
 wrksrc=docker-sbx
@@ -18,11 +18,11 @@ fi
 case "$XBPS_TARGET_MACHINE" in
 x86_64*)
     distfiles="https://github.com/docker/sbx-releases/releases/download/v${version}/DockerSandboxes-linux-amd64.tar.gz"
-    checksum=98ebf37efac8def632439ae54a90a8cb76bd602ec470e839779487828857aeae
+    checksum=82ba500e0da1c139bcef077f16a31840e04b19a0e29e32de50b0fc8e55fcec04
     ;;
 aarch64*)
     distfiles="https://github.com/docker/sbx-releases/releases/download/v${version}/DockerSandboxes-linux-arm64.tar.gz"
-    checksum=9b7e4788a8ef8304a2bf5c781adb0aa5b6542c6f9d6318a53bd476e1e0998bf2
+    checksum=ac105f946256bc9cf3ae321962c403e120ae3d1840468d504f26d522961cd1ae
     ;;
 *)
     broken="Unsupported architecture: ${XBPS_TARGET_MACHINE}"
