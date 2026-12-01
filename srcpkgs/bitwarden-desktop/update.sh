@@ -53,7 +53,24 @@ CHK_AARCH64=$(checksum "$URL_AARCH64")
 CHK_X86=$(checksum "$URL_X86")
 
 sed -i "s/^version=.*/version=$LATEST_VERSION/; s/^revision=.*/revision=1/" "$TPL"
-awk -v chk_aarch64="$CHK_AARCH64" -v chk_x86="$CHK_X86" '
+# Asset names may carry a prefix, so write the URLs that were checksummed.
+DIST_AARCH64=${URL_AARCH64//$LATEST_VERSION/\$\{version\}}
+DIST_X86=${URL_X86//$LATEST_VERSION/\$\{version\}}
+awk -v chk_aarch64="$CHK_AARCH64" -v chk_x86="$CHK_X86" \
+    -v dist_aarch64="$DIST_AARCH64" -v dist_x86="$DIST_X86" '
+    /^[[:space:]]*distfiles=/ {
+        distfiles++
+        match($0, /^[[:space:]]*/)
+        indent=substr($0, RSTART, RLENGTH)
+        if (distfiles == 1) {
+            print indent "distfiles=\"" dist_aarch64 "\""
+            next
+        }
+        if (distfiles == 2) {
+            print indent "distfiles=\"" dist_x86 "\""
+            next
+        }
+    }
     /^[[:space:]]*checksum=/ {
         checksums++
         match($0, /^[[:space:]]*/)
