@@ -5,6 +5,7 @@ Unofficial package repository for **Void Linux**. It adds packages that are unav
 Current packages:
 
 * `bitwarden-desktop` for `aarch64` and `x86_64`
+* `cloudfoundry-cli`, the Cloud Foundry `cf` CLI for `aarch64` and `x86_64`
 * `fluffychat`, a Matrix messaging client for `aarch64` and `x86_64`
 * `jlcone` for `x86_64`
 * `ladybird` for `aarch64` and `x86_64`
@@ -47,6 +48,7 @@ On first use, verify and accept the repository signing key fingerprint.
 | Package              | Architectures       | Description                                  |
 | -------------------- | ------------------- | -------------------------------------------- |
 | `bitwarden-desktop`  | `aarch64`, `x86_64` | Bitwarden password manager desktop client   |
+| `cloudfoundry-cli`   | `aarch64`, `x86_64` | Official Cloud Foundry command line client  |
 | `fluffychat`         | `aarch64`, `x86_64` | FluffyChat Matrix messaging client          |
 | `jlcone`             | `x86_64`            | JLCPCB desktop client                       |
 | `ladybird`           | `aarch64`, `x86_64` | Ladybird web browser (alpha)                 |
