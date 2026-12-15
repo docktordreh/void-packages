@@ -1,6 +1,6 @@
 # Template file for 'teams-for-linux'
 pkgname=teams-for-linux
-version=2.34.0
+version=2.35.0
 revision=1
 archs="aarch64 x86_64"
 depends="ca-certificates desktop-file-utils hicolor-icon-theme libglvnd
@@ -16,11 +16,11 @@ noshlibprovides=yes
 case "$XBPS_TARGET_MACHINE" in
 	aarch64)
 		_debarch=arm64
-		checksum=45f7b16fa8c33747f5ec559b4eac5fdbf7f6a714a67ed48b0140aeadab7cde2b
+		checksum=0815eb500ccd65fa168f2b6b2b64a38b90248848d4abf3407b0144aacf655ef7
 		;;
 	x86_64)
 		_debarch=amd64
-		checksum=6b936b83d8d9dca9a20ddbc9f80f7bf55904c7438aa08d4d7501774a56399826
+		checksum=ff3ad43e1c0ddacc65e4f38c0bec6aef6bc584c6ffe17fa4dd42422bc54e1ee3
 		;;
 esac
 
