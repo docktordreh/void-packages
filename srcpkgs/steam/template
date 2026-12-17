@@ -7,9 +7,9 @@
 # unpacks. update.sh moves it to the build Valve's manifest publishes.
 pkgname=steam
 version=1.0.0.87
-revision=5
-_client=1794536281
-_client_zip=bins_linuxarm64_linuxarm64.zip.5448e08ec5f3a4f30d900208b18598c736b3d730
+revision=6
+_client=1797451042
+_client_zip=bins_linuxarm64_linuxarm64.zip.d309b66b88ab642e4dc97ef66e94100a30738dfe
 archs="aarch64"
 wrksrc=steam-launcher
 hostmakedepends="bsdtar tar xz"
@@ -31,7 +31,7 @@ distfiles="http://repo.steampowered.com/steam/pool/steam/s/steam/steam_${version
 # The client checksum is the sha2 Valve's steam_client_linuxarm64 manifest
 # lists for that zip.
 checksum="649375d2f9377f8009aaf3e2ff09978041eb9114897d9c5a3886f1d82e27ba1f
- 8407347dc4765ecf91922dc1c6121f3356233aedc4461e463e08e9b7ab3fae10"
+ 33c888f3262bf61fd152a01bfa26ca9a77d88ecf0b1c1795b8b9b9c5a379cb9b"
 skip_extraction="steam-client-${_client}.zip"
 nostrip=yes
 
