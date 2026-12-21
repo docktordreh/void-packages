@@ -30,19 +30,19 @@ aarch64*)
 esac
 
 do_install() {
-    vmkdir usr/libexec/lib
     vbin sbx
 
-    for file in containerd-shim-nerdbox-v1 mkfs.erofs mkfs.ext4; do
+    for file in docker-docklet mkfs.erofs mkfs.ext4 network-proxy; do
         vinstall "$file" 755 usr/libexec
     done
     if [ -f containerd-shim-nerdbox-gpu-v1 ]; then
         vinstall containerd-shim-nerdbox-gpu-v1 755 usr/libexec
     fi
-    for file in nerdbox-kernel-* nerdbox-rootfs-*.erofs; do
-        [ -f "$file" ] && vinstall "$file" 644 usr/libexec
+    for file in nerdbox-kernel-* sailor-rootfs-*.erofs; do
+        if [ -f "$file" ]; then
+            vinstall "$file" 644 usr/libexec
+        fi
     done
-    vinstall libsailor.so 755 usr/libexec/lib
     vinstall apparmor-profile 644 etc/apparmor.d docker-sbx-nerdbox-shim
 
     vlicense LICENSE

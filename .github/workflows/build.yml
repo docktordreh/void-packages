@@ -251,17 +251,28 @@ jobs:
         working-directory: void-packages
         run: |
           set -eu
+          supports_arch() (
+            # Match xbps-src's archs patterns without expanding them as filenames.
+            set -f
+            negated=false
+            for pattern in $1; do
+              case "$pattern" in
+                '~'*) negated=true; pattern=${pattern#\~} ;;
+                *) negated=false ;;
+              esac
+              case "$ARCH" in
+                $pattern) [ "$negated" = false ]; return ;;
+              esac
+            done
+            [ -z "$1" ] || [ "$negated" = true ]
+          )
+
           while IFS= read -r pkg; do
             [ -n "$pkg" ] || continue
             supported_archs=$(sed -n 's/^archs="\(.*\)"/\1/p' "srcpkgs/${pkg}/template")
-            if [ -n "$supported_archs" ]; then
-              case " ${supported_archs} " in
-                *" ${ARCH} "*) ;;
-                *)
-                  echo "Skipping ${pkg} for unsupported architecture ${ARCH}."
-                  continue
-                  ;;
-              esac
+            if ! supports_arch "$supported_archs"; then
+              echo "Skipping ${pkg} for unsupported architecture ${ARCH}."
+              continue
             fi
             echo "Building $pkg for $ARCH..."
             sudo -Eu builder ./xbps-src pkg -j "$(nproc)" \
