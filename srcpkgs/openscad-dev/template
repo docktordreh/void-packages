@@ -2,6 +2,7 @@
 pkgname=openscad-dev
 version=2026.09.23
 revision=13
+# Boost SONAME: libboost_program_options.so.1.93.0
 _commit=28fe66bcaf3e89239153cd16c34499c541d2841e
 _mcad=1ea402208c3127ffb443931e9bb1681c191dacca
 _clipper2=c7f820f6a03fa91f189b866d27bf40dfe47abaa6
